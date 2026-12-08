@@ -1,103 +1,133 @@
-* {
-  box-sizing: border-box;
-}
+/* ==========================================================================
+   rwd.css — Responsive Web Design Breakpoints
+   ========================================================================== */
 
-body {
-  font-family: "Lucida Sans", sans-serif;
-  font-size: 17px;
-}
-
-.grid-container {
-  display: grid;
-  grid-template-areas:
-    'header'
-    'menu'
-    'main'
-    'facts'
-    'footer';
-  background-color: white;
-  gap: 10px;  
-}
-
-.header {
-  grid-area: header;
-  background-color: purple;
-  text-align: center;
-  color: #ffffff;
-}
-
-.header > h1 {
-  font-size: 40px;
-}
-
-.menu {
-  grid-area: menu;
+/* Tablet & Bootstrap lg collapse (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .aquatic-navbar {
+    padding: 0.55rem 0.9rem;
   }
-  
-.menu ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
+
+  .aquatic-navbar .navbar-collapse {
+    margin-top: 0.65rem;
+    padding: 0.75rem;
+    border-radius: 18px;
+    background: var(--surface-strong);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .aquatic-nav-list {
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .aquatic-nav-list .nav-link {
+    padding: 0.55rem 0.9rem;
+  }
+
+  .bookshelf-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 1.75rem;
+  }
+
+  .decal-stamp-left,
+  .decal-stamp-right {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
 }
 
-.menu li {
-  padding: 8px;
-  margin-bottom: 7px;
-  background-color: #33b5e5;
-  color: #ffffff;
+/* Mobile (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .aquatic-hero {
+    padding: 6.4rem 0 5.4rem;
+  }
+
+  .content-section {
+    padding: 1.5rem 1.25rem;
+    border-radius: 22px;
+  }
+
+  .section-body--blank {
+    min-height: 105px;
+  }
+
+  .book-spread-stage {
+    --spread-pad-top: 1.4rem;
+    --spread-pad-x: 1.25rem;
+    --spread-pad-bottom: 1.4rem;
+    --spread-gutter: 1.65rem;
+  }
+
+  .book-pages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-binding {
+    display: none;
+  }
+
+  .book-page {
+    min-height: auto;
+  }
+
+  .polaroid-frame {
+    transform: none;
+  }
+
+  .welcome-card {
+    padding: 1.75rem 1.35rem;
+    border-radius: 22px;
+  }
+
+  .welcome-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .decal-stamp,
+  .decal-bubble-lg {
+    display: none;
+  }
 }
 
-.menu li:hover {
-  background-color: #0099cc;
-}
-  
-.content {
-  grid-area: main;
-}
+/* Small Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .brand-mark {
+    font-size: 1.15rem;
+    padding: 0.2rem 0.45rem;
+  }
 
-.content > h1 {
-  font-size: 30px;
-  margin-bottom: 7px;
-}
+  .bookshelf-cabinet {
+    padding: 1.15rem 0.85rem 0;
+  }
 
-.content > p {
-  margin-bottom: 7px;
-}
+  .bookshelf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    row-gap: 1.15rem;
+  }
 
-.facts {
-  grid-area: facts;
-  border: 1px solid #0099cc;
-  background-color: beige;
-  padding: 10px;
-}
+  .book-spine,
+  .book-spine[data-book-id] {
+    height: 156px;
+    padding: 0.75rem 0.5rem;
+  }
 
-.facts > h2 {
-  font-size: 20px;
-}
+  .spine-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 0.86rem;
+  }
 
-.facts li {
-  margin-bottom: 5px;
-}
+  .status-badge {
+    font-size: 0.84rem;
+    padding: 0.48rem 0.95rem;
+  }
 
-.footer {
-  grid-area: footer;
-  background-color: #0099cc;
-  color: #ffffff;
-  text-align: center;
-}
-
-@media (min-width: 600px) {
-  .header {grid-area: 1 / span 6;}
-  .menu {grid-area: 2 / span 1;}
-  .content {grid-area: 2 / span 4;}
-  .facts {grid-area: 3 / span 6;}
-  .footer {grid-area: 4 / span 6;}
-}
-
-@media (min-width: 768px) {
-  .header {grid-area: 1 / span 6;}
-  .menu {grid-area: 2 / span 1;}
-  .content {grid-area: 2 / span 4;}
-  .facts {grid-area: 2 / span 1;}
-  .footer {grid-area: 3 / span 6;}
+  .site-footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
 }
