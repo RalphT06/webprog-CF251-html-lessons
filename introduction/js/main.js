@@ -16,41 +16,45 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: 1,
       volume: 'Vol. 01',
-      spineTitle: 'Side Quest 01',
-      spreadTitle: 'Side Quest 01 — Title Placeholder',
+      spineTitle: 'Binge-Watching Movies',
+      spreadTitle: 'Binge-Watching Movies',
       paragraphs: [
-        'This right page is reserved for your first hobby or side quest story. Replace these placeholder lines in introduction/js/main.js whenever you are ready.',
-        'You can write about how you got started, favorite moments, tools or playlists you enjoy with it, or small milestones along the way.'
+        'One of my favorite ways to unwind is getting lost in a good movie marathon—whether it is revisiting comfort classics, catching up on new releases, or watching late-night thrillers.',
+        'There is nothing quite like dimming the lights, grabbing snacks, and letting a great story carry the rest of the evening.'
       ],
       image: '',
-      imageAlt: 'Side Quest 01 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
+      imageAlt: 'Binge-watching movies photo placeholder',
+      imageCaption: 'Movie nights — add photo in js/main.js'
     },
     {
       id: 2,
       volume: 'Vol. 02',
-      spineTitle: 'Side Quest 02',
-      spreadTitle: 'Side Quest 02 — Title Placeholder',
+      spineTitle: 'Favorite Artists',
+      spreadTitle: 'Listening to Songs from My Favorite Artists',
       paragraphs: [
-        'Placeholder entry for Volume 02. Use this space to document another creative hobby, weekend project, or interest outside class.',
-        'Swap the left-page photo by setting the image property for id: 2 inside BOOKS_DATA.'
+        'Music is always playing in the background while I code, study, or relax. Putting on tracks from my favorite artists instantly sets the mood for the day.',
+        'Check out the playlist I keep on repeat:'
       ],
+      link: {
+        label: 'My Spotify Playlist',
+        url: 'https://open.spotify.com/playlist/1WpTah5zLGfZOPT4Ex8eE0?si=135cadfc250840f2'
+      },
       image: '',
-      imageAlt: 'Side Quest 02 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
+      imageAlt: 'Music playlist photo placeholder',
+      imageCaption: 'Playlists rolling — add photo in js/main.js'
     },
     {
       id: 3,
       volume: 'Vol. 03',
-      spineTitle: 'Side Quest 03',
-      spreadTitle: 'Side Quest 03 — Title Placeholder',
+      spineTitle: 'Casually Eating Food',
+      spreadTitle: 'Casually Eating Food',
       paragraphs: [
-        'Placeholder entry for Volume 03. Ideal for sharing favorite movies, music picks, games, or 3D modeling experiments.',
-        'Every book uses the exact same 2-page spread template so updating or adding real content stays quick and tidy.'
+        'Good food makes every side quest better—from casual comfort snacks to trying out new flavors and local spots whenever I get the chance.',
+        'Exploring different dishes is also a big part of my dream to travel around the world and taste what each place has to offer.'
       ],
       image: '',
-      imageAlt: 'Side Quest 03 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
+      imageAlt: 'Casually eating food photo placeholder',
+      imageCaption: 'Food cravings — add photo in js/main.js'
     },
     {
       id: 4,
@@ -467,6 +471,19 @@ document.addEventListener('DOMContentLoaded', () => {
           p.textContent = text;
           spreadBody.appendChild(p);
         });
+
+        if (book.link && book.link.url) {
+          const linkWrap = document.createElement('p');
+          linkWrap.className = 'book-spread-link-wrap';
+          const anchor = document.createElement('a');
+          anchor.href = book.link.url;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          anchor.className = 'book-spread-link ripple-host';
+          anchor.textContent = book.link.label || book.link.url;
+          linkWrap.appendChild(anchor);
+          spreadBody.appendChild(linkWrap);
+        }
       }
     }
 
