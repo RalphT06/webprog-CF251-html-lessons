@@ -31,10 +31,9 @@
     row-gap: 1.75rem;
   }
 
-  .decal-stamp-left,
-  .decal-stamp-right {
-    opacity: 0.55;
-    transform: scale(0.85);
+  .hero-sticker {
+    opacity: 0.72;
+    transform: scale(0.8);
   }
 }
 
@@ -86,7 +85,7 @@
     align-items: stretch;
   }
 
-  .decal-stamp,
+  .hero-sticker,
   .decal-bubble-lg {
     display: none;
   }

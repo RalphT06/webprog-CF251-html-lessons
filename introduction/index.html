@@ -83,14 +83,14 @@
 
     <div class="welcome-card">
       <div id="welcomeFormState" class="welcome-state">
-        <span class="welcome-kicker">Aquatic Check-In</span>
-        <h2 id="welcomeGateTitle" class="welcome-title ripple-host">Dive In</h2>
-        <p class="welcome-subtitle">Before entering my website, tell me what to call you (completely optional).</p>
+        <div class="welcome-header-center">
+          <span class="welcome-kicker">Aquatic Check-In</span>
+          <h2 id="welcomeGateTitle" class="welcome-title ripple-host">Dive In</h2>
+        </div>
+        <p class="welcome-subtitle">Before entering my website, tell me what to call you.</p>
 
         <form id="welcomeForm" class="welcome-form" novalidate>
-          <label for="visitorNameInput" class="welcome-label">
-            Your Name <span class="optional-tag">(optional)</span>
-          </label>
+          <label for="visitorNameInput" class="welcome-label">Your Name</label>
           <input
             id="visitorNameInput"
             type="text"
@@ -256,20 +256,26 @@
       <svg class="decal decal-star-2" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
         <path d="M12 2l2.3 6.2L20.5 9l-5 4.2 1.5 6.3L12 16l-5 3.5 1.5-6.3-5-4.2 6.2-.8z"></path>
       </svg>
-      <div class="decal decal-stamp decal-stamp-left">
-        <svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path d="M6 22c4-6 8-6 12 0s8 6 12 0"></path>
-          <path d="M6 15c4-6 8-6 12 0s8 6 12 0"></path>
-        </svg>
-      </div>
-      <div class="decal decal-stamp decal-stamp-right">
-        <svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 28c6.5 0 11-4.2 11-10.2 0-4.8-3.8-9.8-11-9.8S7 13 7 17.8C7 23.8 11.5 28 18 28Z"></path>
-          <path d="M18 8v20"></path>
-          <path d="M12 11l6 17"></path>
-          <path d="M24 11l-6 17"></path>
-        </svg>
-      </div>
+      <img
+        src="images/sticker-dolphin.png"
+        alt=""
+        class="decal hero-sticker hero-sticker-left"
+      >
+      <img
+        src="images/sticker-turtle.png"
+        alt=""
+        class="decal hero-sticker hero-sticker-right"
+      >
+      <img
+        src="images/sticker-seahorse.png"
+        alt=""
+        class="decal hero-sticker hero-sticker-mid-left"
+      >
+      <img
+        src="images/sticker-whale.png"
+        alt=""
+        class="decal hero-sticker hero-sticker-top-right"
+      >
     </div>
 
     <div class="container aquatic-hero-inner">
