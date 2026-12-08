@@ -807,41 +807,40 @@ body.gate-locked {
 }
 
 .hero-sticker {
-  width: auto;
   height: auto;
   object-fit: contain;
   opacity: 0.88;
-  filter: drop-shadow(0 10px 18px rgba(6, 24, 38, 0.30));
+  filter: drop-shadow(0 6px 12px rgba(6, 24, 38, 0.28));
   user-select: none;
 }
 
 .hero-sticker-left {
-  bottom: 18%;
-  left: 4%;
-  max-width: 105px;
+  bottom: 22%;
+  left: 7%;
+  width: 58px;
   animation: floatStickerLeft 6.5s ease-in-out infinite;
 }
 
 .hero-sticker-right {
-  top: 22%;
-  right: 5%;
-  max-width: 102px;
+  top: 24%;
+  right: 8%;
+  width: 54px;
   animation: floatStickerRight 7s ease-in-out infinite;
 }
 
 .hero-sticker-mid-left {
-  top: 18%;
-  left: 16%;
-  max-width: 68px;
-  opacity: 0.80;
+  top: 20%;
+  left: 17%;
+  width: 40px;
+  opacity: 0.82;
   animation: floatStickerLeft 5.8s ease-in-out infinite reverse;
 }
 
 .hero-sticker-top-right {
-  bottom: 20%;
+  bottom: 23%;
   right: 17%;
-  max-width: 135px;
-  opacity: 0.84;
+  width: 72px;
+  opacity: 0.85;
   animation: floatStickerRight 7.4s ease-in-out infinite reverse;
 }
 
