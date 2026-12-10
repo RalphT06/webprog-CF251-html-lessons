@@ -15,12 +15,21 @@
       data() {
         return {
           galleryPhotos: [
-            {
-              url: 'My%20pic.jpg',
-              alt: 'Gallery Photo 1'
-            }
-            // Add more photos later like:
-            // { url: 'images/photo-2.jpg', alt: 'Gallery Photo 2' }
+            { url: 'My%20pic.jpg', alt: 'Gallery Photo 1' },
+            { url: 'images/gallery-02.jpg', alt: 'Gallery Photo 2' },
+            { url: 'images/gallery-03.jpg', alt: 'Gallery Photo 3' },
+            { url: 'images/gallery-04.jpg', alt: 'Gallery Photo 4' },
+            { url: 'images/gallery-05.jpg', alt: 'Gallery Photo 5' },
+            { url: 'images/gallery-06.jpg', alt: 'Gallery Photo 6' },
+            { url: 'images/gallery-07.jpg', alt: 'Gallery Photo 7' },
+            { url: 'images/gallery-08.jpg', alt: 'Gallery Photo 8' },
+            { url: 'images/gallery-09.jpg', alt: 'Gallery Photo 9' },
+            { url: 'images/gallery-10.jpg', alt: 'Gallery Photo 10' },
+            { url: 'images/gallery-11.jpg', alt: 'Gallery Photo 11' },
+            { url: 'images/gallery-12.jpg', alt: 'Gallery Photo 12' },
+            { url: 'images/gallery-13.jpg', alt: 'Gallery Photo 13' },
+            { url: 'images/gallery-14.jpg', alt: 'Gallery Photo 14' },
+            { url: 'images/gallery-15.jpg', alt: 'Gallery Photo 15' }
           ]
         };
       }
