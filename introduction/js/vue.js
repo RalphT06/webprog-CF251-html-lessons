@@ -51,20 +51,24 @@
     const guestbookApp = Vue.createApp({
       data() {
         return {
+          isExpanded: false,
           visitorName: '',
-          visitorRating: 5,
+          visitorRating: 1,
           visitorComment: '',
           isHighlighted: false,
           guestbookEntries: []
         };
       },
       methods: {
+        toggleGuestbook() {
+          this.isExpanded = !this.isExpanded;
+        },
         addEntry() {
           const cleanName = this.visitorName.trim();
           const cleanComment = this.visitorComment.trim();
           if (!cleanName || !cleanComment) return;
 
-          const ratingNum = Math.min(5, Math.max(1, Number(this.visitorRating) || 5));
+          const ratingNum = Math.min(5, Math.max(1, Number(this.visitorRating) || 1));
           const now = new Date();
           const formattedDate = now.toLocaleDateString(undefined, {
             month: 'short',
@@ -81,7 +85,7 @@
           });
 
           this.visitorName = '';
-          this.visitorRating = 5;
+          this.visitorRating = 1;
           this.visitorComment = '';
           this.isHighlighted = false;
         }

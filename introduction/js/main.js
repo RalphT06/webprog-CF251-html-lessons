@@ -177,8 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function handleEntry(rawName) {
       const trimmed = (rawName || '').trim();
       const message = trimmed
-        ? `Hello, ${trimmed}! Welcome to my site (˶˃𐃷˂˶)`
-        : 'Hello! Welcome to my site (˶˃𐃷˂˶)';
+        ? `${trimmed}! Welcome to my site (˶˃𐃷˂˶)`
+        : 'Welcome to my site (˶˃𐃷˂˶)';
 
       greetingMsg.textContent = message;
       if (heroGreeting) {

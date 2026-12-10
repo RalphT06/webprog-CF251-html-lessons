@@ -1593,6 +1593,72 @@ body.gate-locked {
 /* ==========================================================================
    Section 7: Survey / Comments / Guestbook (Vue.js Component)
    ========================================================================== */
+.guestbook-toggle-header {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.guestbook-toggle-header:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.guestbook-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-border);
+  color: var(--text-color);
+  flex-shrink: 0;
+  transition:
+    transform 0.35s ease,
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+.guestbook-toggle-header:hover .guestbook-chevron {
+  border-color: var(--accent-primary);
+}
+
+.guestbook-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.guestbook-collapse-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.3s ease;
+}
+
+.guestbook-collapse-wrap.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.guestbook-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.guestbook-body-pad {
+  padding-top: 1.35rem;
+}
+
 .guestbook-form {
   display: grid;
   gap: 1rem;

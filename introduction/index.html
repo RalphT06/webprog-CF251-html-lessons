@@ -280,7 +280,7 @@
 
     <div class="container aquatic-hero-inner">
       <p id="heroVisitorGreeting" class="hero-visitor-pill">Welcome to my site (˶˃𐃷˂˶)</p>
-      <h1 class="hero-title ripple-host">Ralph Tonogbanua</h1>
+      <h1 class="hero-title ripple-host">Hello, I'm Ralph Tonogbanua!</h1>
       <p class="hero-tagline">drifting through code, side quests &amp; quiet tides</p>
 
       <div id="themeStatusBadge" class="status-badge" aria-live="polite">
@@ -552,83 +552,104 @@
       </div>
     </section>
 
-    <!-- Section 7: Survey / Comments / Guestbook (Vue.js Component) -->
+    <!-- Section 7: Survey / Comments / Guestbook (Vue.js Collapsible Component) -->
     <section id="guestbook" class="content-section">
-      <div class="section-header">
-        <span class="section-index">07</span>
-        <h2 class="section-heading ripple-host">Survey / Guestbook</h2>
-        <span class="section-rule" aria-hidden="true"></span>
-      </div>
+      <div id="guestbookApp">
+        <button
+          type="button"
+          class="section-header guestbook-toggle-header"
+          v-on:click="toggleGuestbook"
+          v-bind:aria-expanded="isExpanded ? 'true' : 'false'"
+          aria-controls="guestbookCollapseBody"
+        >
+          <span class="section-index">07</span>
+          <h2 class="section-heading ripple-host">Survey / Guestbook</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="guestbook-chevron" v-bind:class="{ 'is-open': isExpanded }" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </span>
+        </button>
 
-      <div id="guestbookApp" class="section-body">
-        <form v-on:submit.prevent="addEntry" class="guestbook-form">
-          <div class="guestbook-form-grid">
-            <div class="guestbook-field">
-              <label for="guestNameInput" class="guestbook-label">Your Name</label>
-              <input
-                id="guestNameInput"
-                type="text"
-                class="form-control welcome-input"
-                v-model="visitorName"
-                maxlength="40"
-                placeholder="Enter your name..."
-                required
-              >
+        <div
+          id="guestbookCollapseBody"
+          class="guestbook-collapse-wrap"
+          v-bind:class="{ 'is-open': isExpanded }"
+        >
+          <div class="guestbook-collapse-inner">
+            <div class="section-body guestbook-body-pad">
+              <form v-on:submit.prevent="addEntry" class="guestbook-form">
+                <div class="guestbook-form-grid">
+                  <div class="guestbook-field">
+                    <label for="guestNameInput" class="guestbook-label">Your Name</label>
+                    <input
+                      id="guestNameInput"
+                      type="text"
+                      class="form-control welcome-input"
+                      v-model="visitorName"
+                      maxlength="40"
+                      placeholder="Enter your name..."
+                      required
+                    >
+                  </div>
+
+                  <div class="guestbook-field">
+                    <label for="guestRatingInput" class="guestbook-label">Site Rating (1–5)</label>
+                    <input
+                      id="guestRatingInput"
+                      type="number"
+                      class="form-control welcome-input"
+                      v-model.number="visitorRating"
+                      min="1"
+                      max="5"
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="guestbook-field">
+                  <label for="guestCommentInput" class="guestbook-label">Comment / Feedback</label>
+                  <textarea
+                    id="guestCommentInput"
+                    rows="3"
+                    class="form-control welcome-input guestbook-textarea"
+                    v-model="visitorComment"
+                    maxlength="280"
+                    placeholder="Leave a comment, feedback, or say hello..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="guestbook-form-footer">
+                  <label class="guestbook-check-label">
+                    <input
+                      type="checkbox"
+                      class="guestbook-checkbox"
+                      v-model="isHighlighted"
+                    >
+                    <span>Highlight my note</span>
+                  </label>
+
+                  <button type="submit" class="btn-aquatic-primary ripple-host">
+                    Submit Entry
+                  </button>
+                </div>
+              </form>
+
+              <div class="guestbook-entries-wrap">
+                <p v-if="guestbookEntries.length === 0" class="guestbook-empty mb-0">
+                  No entries yet — be the first to sign the guestbook!
+                </p>
+                <div v-else class="guestbook-entries-list">
+                  <guestbook-entry-card
+                    v-for="(entry, index) in guestbookEntries"
+                    v-bind:key="index"
+                    v-bind:entry="entry"
+                  ></guestbook-entry-card>
+                </div>
+              </div>
             </div>
-
-            <div class="guestbook-field">
-              <label for="guestRatingInput" class="guestbook-label">Site Rating (1–5)</label>
-              <input
-                id="guestRatingInput"
-                type="number"
-                class="form-control welcome-input"
-                v-model.number="visitorRating"
-                min="1"
-                max="5"
-                required
-              >
-            </div>
-          </div>
-
-          <div class="guestbook-field">
-            <label for="guestCommentInput" class="guestbook-label">Comment / Feedback</label>
-            <textarea
-              id="guestCommentInput"
-              rows="3"
-              class="form-control welcome-input guestbook-textarea"
-              v-model="visitorComment"
-              maxlength="280"
-              placeholder="Leave a comment, feedback, or say hello..."
-              required
-            ></textarea>
-          </div>
-
-          <div class="guestbook-form-footer">
-            <label class="guestbook-check-label">
-              <input
-                type="checkbox"
-                class="guestbook-checkbox"
-                v-model="isHighlighted"
-              >
-              <span>Highlight my note</span>
-            </label>
-
-            <button type="submit" class="btn-aquatic-primary ripple-host">
-              Submit Entry
-            </button>
-          </div>
-        </form>
-
-        <div class="guestbook-entries-wrap">
-          <p v-if="guestbookEntries.length === 0" class="guestbook-empty mb-0">
-            No entries yet — be the first to sign the guestbook!
-          </p>
-          <div v-else class="guestbook-entries-list">
-            <guestbook-entry-card
-              v-for="(entry, index) in guestbookEntries"
-              v-bind:key="index"
-              v-bind:entry="entry"
-            ></guestbook-entry-card>
           </div>
         </div>
       </div>
