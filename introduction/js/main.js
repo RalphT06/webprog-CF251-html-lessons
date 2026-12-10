@@ -575,6 +575,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initWelcomeGate();
   initThemeSwitcher();
   initScrollProgressAndSpy();
-  initBookshelf();
+  // initBookshelf(); // Disabled for now — uncomment to re-enable opening the 2-page spread when clicking bubbles
   initWaterRipples();
 });
