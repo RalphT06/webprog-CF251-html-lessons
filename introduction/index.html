@@ -391,62 +391,38 @@
       </div>
 
       <div class="section-body section-body--bookshelf">
-        <!-- View A: 8-Book Shelf -->
+        <!-- View A: 5 Interactive Hobby Bubbles -->
         <div id="bookshelfView" class="bookshelf-view">
-          <p class="bookshelf-hint">Click any book on the shelf to open its 2-page spread.</p>
+          <p class="bookshelf-hint">Click any bubble to open its 2-page spread.</p>
 
-          <div class="bookshelf-cabinet">
-            <div id="bookshelfGrid" class="bookshelf-grid" role="list" aria-label="Interactive side quests bookshelf">
-              <button type="button" class="book-spine tone-1 ripple-host" data-book-id="1" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
+          <div class="bubbles-stage">
+            <div id="bookshelfGrid" class="bookshelf-grid" role="list" aria-label="Interactive side quests bubbles">
+              <button type="button" class="hobby-bubble tone-1 ripple-host" data-book-id="1" role="listitem">
+                <span class="bubble-glint" aria-hidden="true"></span>
                 <span class="spine-vol">01</span>
-                <span class="spine-title">Side Quest 01</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
+                <span class="spine-title">Binge-Watching Movies</span>
               </button>
-              <button type="button" class="book-spine tone-2 ripple-host" data-book-id="2" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
+              <button type="button" class="hobby-bubble tone-2 ripple-host" data-book-id="2" role="listitem">
+                <span class="bubble-glint" aria-hidden="true"></span>
                 <span class="spine-vol">02</span>
-                <span class="spine-title">Side Quest 02</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
+                <span class="spine-title">Favorite Artists</span>
               </button>
-              <button type="button" class="book-spine tone-3 ripple-host" data-book-id="3" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
+              <button type="button" class="hobby-bubble tone-3 ripple-host" data-book-id="3" role="listitem">
+                <span class="bubble-glint" aria-hidden="true"></span>
                 <span class="spine-vol">03</span>
-                <span class="spine-title">Side Quest 03</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
+                <span class="spine-title">Casually Eating Food</span>
               </button>
-              <button type="button" class="book-spine tone-4 ripple-host" data-book-id="4" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
+              <button type="button" class="hobby-bubble tone-4 ripple-host" data-book-id="4" role="listitem">
+                <span class="bubble-glint" aria-hidden="true"></span>
                 <span class="spine-vol">04</span>
                 <span class="spine-title">Side Quest 04</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
               </button>
-              <button type="button" class="book-spine tone-5 ripple-host" data-book-id="5" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
+              <button type="button" class="hobby-bubble tone-5 ripple-host" data-book-id="5" role="listitem">
+                <span class="bubble-glint" aria-hidden="true"></span>
                 <span class="spine-vol">05</span>
                 <span class="spine-title">Side Quest 05</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="book-spine tone-6 ripple-host" data-book-id="6" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
-                <span class="spine-vol">06</span>
-                <span class="spine-title">Side Quest 06</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="book-spine tone-7 ripple-host" data-book-id="7" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
-                <span class="spine-vol">07</span>
-                <span class="spine-title">Side Quest 07</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="book-spine tone-8 ripple-host" data-book-id="8" role="listitem">
-                <span class="spine-band-top" aria-hidden="true"></span>
-                <span class="spine-vol">08</span>
-                <span class="spine-title">Side Quest 08</span>
-                <span class="spine-band-bottom" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="bookshelf-ledge" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -458,16 +434,16 @@
                 <path d="M19 12H5"></path>
                 <path d="m12 19-7-7 7-7"></path>
               </svg>
-              Back to Bookshelf
+              Back to Bubbles
             </button>
 
             <div class="spread-nav-meta">
-              <button type="button" id="prevBookBtn" class="btn-spread-step ripple-host" aria-label="Previous book">
+              <button type="button" id="prevBookBtn" class="btn-spread-step ripple-host" aria-label="Previous hobby">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m15 18-6-6 6-6"></path>
                 </svg>
               </button>
-              <span id="spreadCounter" class="spread-counter">Vol. 01 / 08</span>
+              <span id="spreadCounter" class="spread-counter">01 / 05</span>
               <button type="button" id="nextBookBtn" class="btn-spread-step ripple-host" aria-label="Next book">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m9 18 6-6-6-6"></path>
@@ -563,7 +539,7 @@
           aria-controls="guestbookCollapseBody"
         >
           <span class="section-index">07</span>
-          <h2 class="section-heading ripple-host">Survey / Guestbook</h2>
+          <h2 class="section-heading ripple-host">Guestbook</h2>
           <span class="section-rule" aria-hidden="true"></span>
           <span class="guestbook-chevron" v-bind:class="{ 'is-open': isExpanded }" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">

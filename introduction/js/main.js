@@ -81,45 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
       image: '',
       imageAlt: 'Side Quest 05 photo placeholder',
       imageCaption: 'Photo caption placeholder — swap image in js/main.js'
-    },
-    {
-      id: 6,
-      volume: 'Vol. 06',
-      spineTitle: 'Side Quest 06',
-      spreadTitle: 'Side Quest 06 — Title Placeholder',
-      paragraphs: [
-        'Placeholder entry for Volume 06. Keep a list of favorite tracks, creative rabbit holes, or late-night ideas.',
-        'When you add a custom PNG book template later, both pages automatically sit inside the spread stage.'
-      ],
-      image: '',
-      imageAlt: 'Side Quest 06 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
-    },
-    {
-      id: 7,
-      volume: 'Vol. 07',
-      spineTitle: 'Side Quest 07',
-      spreadTitle: 'Side Quest 07 — Title Placeholder',
-      paragraphs: [
-        'Placeholder entry for Volume 07. Reserve this chapter for personal collections, sketches, or side builds.',
-        'Use the prev/next arrows or return to the shelf anytime using the Back to Bookshelf button.'
-      ],
-      image: '',
-      imageAlt: 'Side Quest 07 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
-    },
-    {
-      id: 8,
-      volume: 'Vol. 08',
-      spineTitle: 'Side Quest 08',
-      spreadTitle: 'Side Quest 08 — Title Placeholder',
-      paragraphs: [
-        'Placeholder entry for Volume 08 — the final volume on the shelf.',
-        'Fill this with a current obsession, upcoming mini-goal, or anything you want visitors to discover last.'
-      ],
-      image: '',
-      imageAlt: 'Side Quest 08 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
     }
   ];
 
@@ -358,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const spreadView = document.getElementById('bookSpreadView');
     const spreadStage = document.getElementById('bookSpreadStage');
     const templateImg = document.getElementById('bookTemplateImg');
-    const spineButtons = Array.from(document.querySelectorAll('#bookshelfGrid .book-spine'));
+    const spineButtons = Array.from(document.querySelectorAll('#bookshelfGrid .hobby-bubble'));
 
     const backBtn = document.getElementById('backToShelfBtn');
     const prevBtn = document.getElementById('prevBookBtn');

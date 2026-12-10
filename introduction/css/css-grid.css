@@ -9,12 +9,13 @@
   gap: 2.65rem;
 }
 
-/* Interactive 8-Book Shelf Grid */
+/* Interactive 5-Bubble Hobbies Layout */
 .bookshelf-grid {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 0.85rem;
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.35rem;
 }
 
 /* 2-Page Open Book Spread Grid */
