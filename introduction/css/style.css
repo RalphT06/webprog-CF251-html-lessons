@@ -1567,7 +1567,7 @@ body.gate-locked {
 
 .gallery-photo-card {
   max-width: 340px;
-  padding: 0.85rem 0.85rem 1.05rem;
+  padding: 0.85rem;
   border-radius: 18px;
   background: var(--surface-strong);
   border: 1px solid var(--surface-border);
@@ -1590,11 +1590,138 @@ body.gate-locked {
   display: block;
 }
 
-.gallery-photo-caption {
-  margin-top: 0.75rem;
-  text-align: center;
+/* ==========================================================================
+   Section 7: Survey / Comments / Guestbook (Vue.js Component)
+   ========================================================================== */
+.guestbook-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.guestbook-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.guestbook-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.guestbook-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text-color);
+}
+
+.guestbook-textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+.guestbook-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.guestbook-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-size: 0.92rem;
   font-weight: 600;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.guestbook-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.guestbook-entries-wrap {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.guestbook-empty {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.guestbook-entries-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.guestbook-entry-card {
+  padding: 1.05rem 1.2rem;
+  border-radius: 18px;
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-border);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition);
+}
+
+.guestbook-entry-card.is-highlighted {
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 24px var(--ripple-color);
+}
+
+.guestbook-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+
+.guestbook-entry-author-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.guestbook-entry-author {
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+.guestbook-highlight-badge {
+  display: inline-block;
+  padding: 0.14rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.guestbook-entry-rating {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+.guestbook-entry-comment {
+  font-size: 0.95rem;
+  color: var(--text-color);
+  white-space: pre-line;
+}
+
+.guestbook-entry-date {
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 

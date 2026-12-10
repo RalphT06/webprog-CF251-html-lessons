@@ -536,22 +536,101 @@
       </div>
     </section>
 
-    <!-- Section 6: Gallery -->
+    <!-- Section 6: Gallery (Vue.js Component) -->
     <section id="gallery" class="content-section">
       <div class="section-header">
         <span class="section-index">06</span>
         <h2 class="section-heading ripple-host">Gallery</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
-      <div class="section-body gallery-collage-grid">
-        <figure class="gallery-photo-card mb-0">
-          <img
-            src="My%20pic.jpg"
-            alt="Ralph Tonogbanua"
-            class="gallery-photo-img"
-          >
-          <figcaption class="gallery-photo-caption">Ralph Tonogbanua</figcaption>
-        </figure>
+      <div id="galleryApp" class="section-body gallery-collage-grid">
+        <gallery-photo-card
+          v-for="(photo, index) in galleryPhotos"
+          v-bind:key="index"
+          v-bind:photo="photo"
+        ></gallery-photo-card>
+      </div>
+    </section>
+
+    <!-- Section 7: Survey / Comments / Guestbook (Vue.js Component) -->
+    <section id="guestbook" class="content-section">
+      <div class="section-header">
+        <span class="section-index">07</span>
+        <h2 class="section-heading ripple-host">Survey / Guestbook</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+
+      <div id="guestbookApp" class="section-body">
+        <form v-on:submit.prevent="addEntry" class="guestbook-form">
+          <div class="guestbook-form-grid">
+            <div class="guestbook-field">
+              <label for="guestNameInput" class="guestbook-label">Your Name</label>
+              <input
+                id="guestNameInput"
+                type="text"
+                class="form-control welcome-input"
+                v-model="visitorName"
+                maxlength="40"
+                placeholder="Enter your name..."
+                required
+              >
+            </div>
+
+            <div class="guestbook-field">
+              <label for="guestRatingInput" class="guestbook-label">Site Rating (1–5)</label>
+              <input
+                id="guestRatingInput"
+                type="number"
+                class="form-control welcome-input"
+                v-model.number="visitorRating"
+                min="1"
+                max="5"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="guestbook-field">
+            <label for="guestCommentInput" class="guestbook-label">Comment / Feedback</label>
+            <textarea
+              id="guestCommentInput"
+              rows="3"
+              class="form-control welcome-input guestbook-textarea"
+              v-model="visitorComment"
+              maxlength="280"
+              placeholder="Leave a comment, feedback, or say hello..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="guestbook-form-footer">
+            <label class="guestbook-check-label">
+              <input
+                type="checkbox"
+                class="guestbook-checkbox"
+                v-model="isHighlighted"
+              >
+              <span>Highlight my note</span>
+            </label>
+
+            <button type="submit" class="btn-aquatic-primary ripple-host">
+              Submit Entry
+            </button>
+          </div>
+        </form>
+
+        <div class="guestbook-entries-wrap">
+          <p v-if="guestbookEntries.length === 0" class="guestbook-empty mb-0">
+            No entries yet — be the first to sign the guestbook!
+          </p>
+          <div v-else class="guestbook-entries-list">
+            <guestbook-entry-card
+              v-for="(entry, index) in guestbookEntries"
+              v-bind:key="index"
+              v-bind:entry="entry"
+            ></guestbook-entry-card>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -569,6 +648,10 @@
 
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Vue 3 CDN & Custom Vue Components -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="js/vue.js"></script>
 
   <!-- Custom Interaction Script -->
   <script src="js/main.js"></script>

@@ -558,7 +558,6 @@ document.addEventListener('DOMContentLoaded', () => {
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    const rippleHosts = Array.from(document.querySelectorAll('.ripple-host'));
     const cooldownMap = new WeakMap();
 
     function spawnRipple(host, clientX, clientY) {
@@ -589,19 +588,23 @@ document.addEventListener('DOMContentLoaded', () => {
       window.setTimeout(cleanup, 900);
     }
 
-    rippleHosts.forEach((host) => {
-      host.addEventListener('pointerenter', (event) => {
-        const now = performance.now();
-        const last = cooldownMap.get(host) || 0;
-        if (now - last < 180) return;
-        cooldownMap.set(host, now);
-        spawnRipple(host, event.clientX, event.clientY);
-      });
+    document.addEventListener('pointerover', (event) => {
+      const host = event.target && event.target.closest ? event.target.closest('.ripple-host') : null;
+      if (!host) return;
+      if (event.relatedTarget && host.contains(event.relatedTarget)) return;
 
-      host.addEventListener('pointerdown', (event) => {
-        cooldownMap.set(host, performance.now());
-        spawnRipple(host, event.clientX, event.clientY);
-      });
+      const now = performance.now();
+      const last = cooldownMap.get(host) || 0;
+      if (now - last < 180) return;
+      cooldownMap.set(host, now);
+      spawnRipple(host, event.clientX, event.clientY);
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      const host = event.target && event.target.closest ? event.target.closest('.ripple-host') : null;
+      if (!host) return;
+      cooldownMap.set(host, performance.now());
+      spawnRipple(host, event.clientX, event.clientY);
     });
   }
 

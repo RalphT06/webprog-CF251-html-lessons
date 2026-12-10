@@ -89,6 +89,10 @@
   .decal-bubble-lg {
     display: none;
   }
+
+  .guestbook-form-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Small Mobile (<= 480px) */
