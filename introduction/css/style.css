@@ -1064,14 +1064,10 @@ body.gate-locked {
 }
 
 .bubbles-stage {
-  padding: 1.85rem 1.25rem;
+  padding: 0.75rem 0.25rem;
   border-radius: 22px;
-  background: radial-gradient(
-    circle at 50% 35%,
-    rgba(88, 201, 243, 0.14),
-    rgba(28, 78, 117, 0.06) 70%
-  );
-  border: 1px solid var(--surface-border);
+  background: transparent;
+  border: none;
 }
 
 .bookshelf-grid {
@@ -1080,39 +1076,32 @@ body.gate-locked {
 
 .hobby-bubble {
   position: relative;
-  width: 152px;
-  height: 152px;
-  padding: 1rem;
+  width: 154px;
+  height: 154px;
+  padding: 1.1rem;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  color: #FFFFFF;
+  border: none;
+  background-color: rgba(189, 229, 255, 0.08);
+  background-image: url('../images/hobby-bubble.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: var(--text-color);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
   text-align: center;
   box-shadow:
-    inset -8px -10px 18px rgba(6, 24, 38, 0.24),
-    inset 8px 10px 18px rgba(255, 255, 255, 0.38),
-    0 12px 26px rgba(6, 24, 38, 0.16);
+    inset 0 0 18px rgba(189, 229, 255, 0.32),
+    0 10px 24px rgba(6, 24, 38, 0.10);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s ease;
-}
-
-/* Specular bubble shine */
-.bubble-glint {
-  position: absolute;
-  top: 16%;
-  left: 20%;
-  width: 30%;
-  height: 18%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 75%);
-  transform: rotate(-28deg);
-  pointer-events: none;
+    box-shadow 0.28s ease,
+    color var(--theme-transition);
 }
 
 .hobby-bubble[data-book-id="1"] { animation: hobbyBubbleBob 5.4s ease-in-out infinite; }
@@ -1126,7 +1115,7 @@ body.gate-locked {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-9px);
+    transform: translateY(-10px);
   }
 }
 
@@ -1135,45 +1124,18 @@ body.gate-locked {
   animation-play-state: paused;
   transform: translateY(-8px) scale(1.06);
   box-shadow:
-    inset -8px -10px 18px rgba(6, 24, 38, 0.22),
-    inset 8px 10px 20px rgba(255, 255, 255, 0.48),
-    0 18px 34px rgba(47, 160, 198, 0.36);
+    inset 0 0 24px rgba(88, 201, 243, 0.42),
+    0 16px 32px rgba(47, 160, 198, 0.26);
   outline: none;
-}
-
-/* Aqua Nebula Bubble Tones */
-.hobby-bubble.tone-1 {
-  background: radial-gradient(circle at 32% 28%, rgba(189, 229, 255, 0.65), rgba(47, 160, 198, 0.88) 55%, rgba(28, 78, 117, 0.96) 100%);
-}
-.hobby-bubble.tone-2 {
-  background: radial-gradient(circle at 32% 28%, rgba(189, 229, 255, 0.65), rgba(88, 201, 243, 0.86) 55%, rgba(28, 78, 117, 0.94) 100%);
-}
-.hobby-bubble.tone-3 {
-  background: radial-gradient(circle at 32% 28%, rgba(224, 246, 255, 0.68), rgba(47, 160, 198, 0.86) 55%, rgba(6, 24, 38, 0.92) 100%);
-}
-.hobby-bubble.tone-4 {
-  background: radial-gradient(circle at 32% 28%, rgba(189, 229, 255, 0.65), rgba(28, 78, 117, 0.88) 55%, rgba(6, 24, 38, 0.96) 100%);
-}
-.hobby-bubble.tone-5 {
-  background: radial-gradient(circle at 32% 28%, rgba(224, 246, 255, 0.68), rgba(88, 201, 243, 0.88) 55%, rgba(47, 160, 198, 0.96) 100%);
-}
-
-.spine-vol {
-  display: inline-block;
-  padding: 0.12rem 0.48rem;
-  border-radius: 999px;
-  background: rgba(6, 24, 38, 0.28);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
 }
 
 .spine-title {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 600;
-  line-height: 1.2;
-  text-shadow: 0 2px 8px rgba(6, 24, 38, 0.45);
+  line-height: 1.25;
+  color: var(--text-color);
+  text-shadow: 0 1px 6px var(--bg-color);
 }
 
 .bookshelf-ledge {
@@ -1490,6 +1452,16 @@ body.gate-locked {
 
 .info-item-card:hover {
   transform: translateY(-2px);
+}
+
+.about-paragraph-card {
+  padding: 1.35rem 1.5rem;
+}
+
+.about-paragraph {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-color);
 }
 
 .info-item-label {
