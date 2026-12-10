@@ -1080,14 +1080,13 @@ body.gate-locked {
   height: 154px;
   padding: 1.1rem;
   border-radius: 50%;
-  border: none;
-  background-color: rgba(189, 229, 255, 0.08);
-  background-image: url('../images/hobby-bubble.png');
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(47, 160, 198, 0.32);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(circle at 72% 78%, rgba(88, 201, 243, 0.24) 0%, rgba(189, 229, 255, 0) 45%),
+    radial-gradient(circle at 50% 50%, rgba(189, 229, 255, 0.08) 46%, rgba(88, 201, 243, 0.22) 82%, rgba(255, 255, 255, 0.68) 100%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   color: var(--text-color);
   cursor: pointer;
   display: flex;
@@ -1096,12 +1095,56 @@ body.gate-locked {
   justify-content: center;
   text-align: center;
   box-shadow:
-    inset 0 0 18px rgba(189, 229, 255, 0.32),
+    inset 0 2px 10px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 20px rgba(28, 78, 117, 0.14),
+    inset 6px 0 16px rgba(182, 124, 224, 0.14),
+    inset -6px 0 16px rgba(88, 201, 243, 0.20),
     0 10px 24px rgba(6, 24, 38, 0.10);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s ease,
+    border-color var(--theme-transition),
     color var(--theme-transition);
+}
+
+.hobby-bubble::before {
+  content: '';
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 34%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 75%);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+
+.hobby-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: 10%;
+  right: 18%;
+  width: 24%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(189, 229, 255, 0.65) 0%, rgba(189, 229, 255, 0) 78%);
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+[data-theme="night"] .hobby-bubble {
+  border-color: rgba(189, 229, 255, 0.45);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(circle at 72% 78%, rgba(88, 201, 243, 0.22) 0%, rgba(189, 229, 255, 0) 45%),
+    radial-gradient(circle at 50% 50%, rgba(189, 229, 255, 0.05) 48%, rgba(88, 201, 243, 0.16) 82%, rgba(235, 248, 255, 0.45) 100%);
+  box-shadow:
+    inset 0 2px 10px rgba(255, 255, 255, 0.55),
+    inset 0 -10px 20px rgba(6, 24, 38, 0.35),
+    inset 6px 0 16px rgba(189, 229, 255, 0.16),
+    inset -6px 0 16px rgba(88, 201, 243, 0.22),
+    0 12px 26px rgba(6, 24, 38, 0.26);
 }
 
 .hobby-bubble[data-book-id="1"] { animation: hobbyBubbleBob 5.4s ease-in-out infinite; }
@@ -1124,8 +1167,9 @@ body.gate-locked {
   animation-play-state: paused;
   transform: translateY(-8px) scale(1.06);
   box-shadow:
-    inset 0 0 24px rgba(88, 201, 243, 0.42),
-    0 16px 32px rgba(47, 160, 198, 0.26);
+    inset 0 2px 12px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 22px rgba(47, 160, 198, 0.24),
+    0 16px 32px rgba(47, 160, 198, 0.28);
   outline: none;
 }
 
