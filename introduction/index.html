@@ -306,9 +306,16 @@
   <main class="site-main container sections-stack-grid">
 
     <!-- Section 1: About Me -->
-    <section id="about-me" class="content-section">
+    <section id="about-me" class="content-section about-section-with-photo">
+      <figure class="hero-profile-card mb-0">
+        <img
+          src="images/profile-pic.jpg"
+          alt="Ralph Tonogbanua"
+          class="hero-profile-img"
+        >
+      </figure>
       <div class="section-header">
-        <span class="section-index">01</span>
+        <span class="section-index" aria-hidden="true"></span>
         <h2 class="section-heading ripple-host">About Me</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
@@ -324,7 +331,7 @@
     <!-- Section 2: Course & Education -->
     <section id="course-education" class="content-section">
       <div class="section-header">
-        <span class="section-index">02</span>
+        <span class="section-index" aria-hidden="true"></span>
         <h2 class="section-heading ripple-host">Course &amp; Education</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
@@ -344,7 +351,7 @@
     <!-- Section 3: IT Experience -->
     <section id="it-experience" class="content-section">
       <div class="section-header">
-        <span class="section-index">03</span>
+        <span class="section-index" aria-hidden="true"></span>
         <h2 class="section-heading ripple-host">IT Experience</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
@@ -366,7 +373,7 @@
     <!-- Section 4: Hobbies (5 Floating Bubbles) -->
     <section id="hobbies-side-quests" class="content-section">
       <div class="section-header">
-        <span class="section-index">04</span>
+        <span class="section-index" aria-hidden="true"></span>
         <h2 class="section-heading ripple-host">Hobbies</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
@@ -402,7 +409,7 @@
     <!-- Section 5: Goals / Dreams -->
     <section id="goals-dreams" class="content-section">
       <div class="section-header">
-        <span class="section-index">05</span>
+        <span class="section-index" aria-hidden="true"></span>
         <h2 class="section-heading ripple-host">Goals / Dreams</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
@@ -419,7 +426,7 @@
     <!-- Section 6: Gallery (Vue.js Component) -->
     <section id="gallery" class="content-section">
       <div class="section-header">
-        <span class="section-index">06</span>
+        <span class="section-index" aria-hidden="true"></span>
         <h2 class="section-heading ripple-host">Gallery</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
@@ -442,7 +449,7 @@
           v-bind:aria-expanded="isExpanded ? 'true' : 'false'"
           aria-controls="guestbookCollapseBody"
         >
-          <span class="section-index">07</span>
+          <span class="section-index" aria-hidden="true"></span>
           <h2 class="section-heading ripple-host">Guestbook</h2>
           <span class="section-rule" aria-hidden="true"></span>
           <span class="guestbook-chevron" v-bind:class="{ 'is-open': isExpanded }" aria-hidden="true">

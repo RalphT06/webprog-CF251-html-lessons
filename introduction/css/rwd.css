@@ -93,6 +93,16 @@
   .guestbook-form-grid {
     grid-template-columns: 1fr;
   }
+
+  .about-section-with-photo .section-header {
+    padding-right: 0;
+  }
+
+  .hero-profile-card {
+    position: static;
+    width: 148px;
+    margin: 0 auto 1.25rem;
+  }
 }
 
 /* Small Mobile (<= 480px) */
