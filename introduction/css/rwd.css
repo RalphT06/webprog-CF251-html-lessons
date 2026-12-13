@@ -27,8 +27,8 @@
   }
 
   .hobby-bubble {
-    width: 136px;
-    height: 136px;
+    width: 162px;
+    height: 162px;
   }
 
   .hero-sticker {
@@ -107,13 +107,13 @@
   }
 
   .hobby-bubble {
-    width: 124px;
-    height: 124px;
-    padding: 0.75rem;
+    width: 148px;
+    height: 148px;
+    padding: 0.85rem;
   }
 
   .spine-title {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
   }
 
   .status-badge {

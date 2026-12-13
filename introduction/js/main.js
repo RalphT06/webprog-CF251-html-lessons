@@ -5,84 +5,8 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
-     1. USER CUSTOMIZATION AREA
-     - To swap in your own open-book PNG template later, set BOOK_TEMPLATE_PNG
-       to its path (example: 'images/book-template.png').
-     - Edit BOOKS_DATA below to customize each of the 8 bookshelf volumes.
+     1. THEME DEFINITIONS
      ======================================================================== */
-  const BOOK_TEMPLATE_PNG = '';
-
-  const BOOKS_DATA = [
-    {
-      id: 1,
-      volume: 'Vol. 01',
-      spineTitle: 'Binge-Watching Movies',
-      spreadTitle: 'Binge-Watching Movies',
-      paragraphs: [
-        'One of my favorite ways to unwind is getting lost in a good movie marathon—whether it is revisiting comfort classics, catching up on new releases, or watching late-night thrillers.',
-        'There is nothing quite like dimming the lights, grabbing snacks, and letting a great story carry the rest of the evening.'
-      ],
-      image: '',
-      imageAlt: 'Binge-watching movies photo placeholder',
-      imageCaption: 'Movie nights — add photo in js/main.js'
-    },
-    {
-      id: 2,
-      volume: 'Vol. 02',
-      spineTitle: 'Favorite Artists',
-      spreadTitle: 'Listening to Songs from My Favorite Artists',
-      paragraphs: [
-        'Music is always playing in the background while I code, study, or relax. Putting on tracks from my favorite artists instantly sets the mood for the day.',
-        'Check out the playlist I keep on repeat:'
-      ],
-      link: {
-        label: 'My Spotify Playlist',
-        url: 'https://open.spotify.com/playlist/1WpTah5zLGfZOPT4Ex8eE0?si=135cadfc250840f2'
-      },
-      image: '',
-      imageAlt: 'Music playlist photo placeholder',
-      imageCaption: 'Playlists rolling — add photo in js/main.js'
-    },
-    {
-      id: 3,
-      volume: 'Vol. 03',
-      spineTitle: 'Casually Eating Food',
-      spreadTitle: 'Casually Eating Food',
-      paragraphs: [
-        'Good food makes every side quest better—from casual comfort snacks to trying out new flavors and local spots whenever I get the chance.',
-        'Exploring different dishes is also a big part of my dream to travel around the world and taste what each place has to offer.'
-      ],
-      image: '',
-      imageAlt: 'Casually eating food photo placeholder',
-      imageCaption: 'Food cravings — add photo in js/main.js'
-    },
-    {
-      id: 4,
-      volume: 'Vol. 04',
-      spineTitle: 'Side Quest 04',
-      spreadTitle: 'Side Quest 04 — Title Placeholder',
-      paragraphs: [
-        'Placeholder entry for Volume 04. Write a short journal note, fun memory, or mini review here.',
-        'Pair it with a candid snapshot or artwork on the left polaroid page.'
-      ],
-      image: '',
-      imageAlt: 'Side Quest 04 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
-    },
-    {
-      id: 5,
-      volume: 'Vol. 05',
-      spineTitle: 'Side Quest 05',
-      spreadTitle: 'Side Quest 05 — Title Placeholder',
-      paragraphs: [
-        'Placeholder entry for Volume 05. Add notes about food spots, travel memories, or anything else you explore on the side.',
-        'Edit paragraphs cleanly as an array of strings inside js/main.js.'
-      ],
-      image: '',
-      imageAlt: 'Side Quest 05 photo placeholder',
-      imageCaption: 'Photo caption placeholder — swap image in js/main.js'
-    }
-  ];
 
   const THEMES = {
     daytime: {
@@ -312,207 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     5. INTERACTIVE 8-BOOK BOOKSHELF & 2-PAGE SPREAD
-     ======================================================================== */
-  function initBookshelf() {
-    const shelfView = document.getElementById('bookshelfView');
-    const spreadView = document.getElementById('bookSpreadView');
-    const spreadStage = document.getElementById('bookSpreadStage');
-    const templateImg = document.getElementById('bookTemplateImg');
-    const spineButtons = Array.from(document.querySelectorAll('#bookshelfGrid .hobby-bubble'));
-
-    const backBtn = document.getElementById('backToShelfBtn');
-    const prevBtn = document.getElementById('prevBookBtn');
-    const nextBtn = document.getElementById('nextBookBtn');
-    const counterEl = document.getElementById('spreadCounter');
-
-    const imageSlot = document.getElementById('bookImageSlot');
-    const imageCaption = document.getElementById('bookImageCaption');
-    const volTag = document.getElementById('bookVolTag');
-    const spreadTitle = document.getElementById('bookSpreadTitle');
-    const spreadBody = document.getElementById('bookSpreadBody');
-
-    if (!shelfView || !spreadView || spineButtons.length === 0) return;
-
-    let activeBookId = null;
-
-    // Optional custom PNG book template hook
-    if (BOOK_TEMPLATE_PNG && spreadStage && templateImg) {
-      templateImg.src = BOOK_TEMPLATE_PNG;
-      spreadStage.classList.add('has-custom-template');
-    }
-
-    // Hydrate bookshelf buttons from BOOKS_DATA
-    spineButtons.forEach((btn) => {
-      const id = Number(btn.getAttribute('data-book-id'));
-      const book = BOOKS_DATA.find((b) => b.id === id);
-      if (!book) return;
-
-      const volSpan = btn.querySelector('.spine-vol');
-      const titleSpan = btn.querySelector('.spine-title');
-      if (volSpan) volSpan.textContent = book.volume.replace('Vol. ', '');
-      if (titleSpan) titleSpan.textContent = book.spineTitle;
-      btn.setAttribute('aria-label', `Open ${book.spineTitle}`);
-    });
-
-    function buildPlaceholderNode() {
-      const wrapper = document.createDocumentFragment();
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', '0 0 48 48');
-      svg.setAttribute('width', '42');
-      svg.setAttribute('height', '42');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '1.6');
-      svg.setAttribute('stroke-linecap', 'round');
-      svg.setAttribute('stroke-linejoin', 'round');
-      svg.setAttribute('aria-hidden', 'true');
-
-      const rect = document.createElementNS(svgNS, 'rect');
-      rect.setAttribute('x', '6');
-      rect.setAttribute('y', '10');
-      rect.setAttribute('width', '36');
-      rect.setAttribute('height', '28');
-      rect.setAttribute('rx', '4');
-
-      const circle = document.createElementNS(svgNS, 'circle');
-      circle.setAttribute('cx', '17');
-      circle.setAttribute('cy', '20');
-      circle.setAttribute('r', '3');
-
-      const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', 'm10 34 9-9 7 7 5-5 11 11');
-
-      svg.appendChild(rect);
-      svg.appendChild(circle);
-      svg.appendChild(path);
-
-      const titleSpan = document.createElement('span');
-      titleSpan.className = 'placeholder-title';
-      titleSpan.textContent = 'Image Placeholder';
-
-      const subSpan = document.createElement('span');
-      subSpan.className = 'placeholder-sub';
-      subSpan.textContent = 'Add photo path in js/main.js';
-
-      wrapper.appendChild(svg);
-      wrapper.appendChild(titleSpan);
-      wrapper.appendChild(subSpan);
-      return wrapper;
-    }
-
-    function renderBookSpread(book) {
-      if (!book) return;
-      activeBookId = book.id;
-
-      if (counterEl) {
-        counterEl.textContent = `${book.volume} / 0${BOOKS_DATA.length}`;
-      }
-      if (volTag) volTag.textContent = book.volume;
-      if (spreadTitle) spreadTitle.textContent = book.spreadTitle;
-      if (imageCaption) imageCaption.textContent = book.imageCaption;
-
-      if (imageSlot) {
-        imageSlot.textContent = '';
-        if (book.image) {
-          const img = document.createElement('img');
-          img.src = book.image;
-          img.alt = book.imageAlt || book.spreadTitle;
-          imageSlot.appendChild(img);
-        } else {
-          imageSlot.appendChild(buildPlaceholderNode());
-        }
-      }
-
-      if (spreadBody) {
-        spreadBody.textContent = '';
-        book.paragraphs.forEach((text) => {
-          const p = document.createElement('p');
-          p.textContent = text;
-          spreadBody.appendChild(p);
-        });
-
-        if (book.link && book.link.url) {
-          const linkWrap = document.createElement('p');
-          linkWrap.className = 'book-spread-link-wrap';
-          const anchor = document.createElement('a');
-          anchor.href = book.link.url;
-          anchor.target = '_blank';
-          anchor.rel = 'noopener noreferrer';
-          anchor.className = 'book-spread-link ripple-host';
-          anchor.textContent = book.link.label || book.link.url;
-          linkWrap.appendChild(anchor);
-          spreadBody.appendChild(linkWrap);
-        }
-      }
-    }
-
-    function openBook(bookId) {
-      const book = BOOKS_DATA.find((b) => b.id === bookId);
-      if (!book) return;
-
-      renderBookSpread(book);
-      shelfView.setAttribute('hidden', '');
-      spreadView.removeAttribute('hidden');
-
-      if (backBtn) {
-        backBtn.focus();
-      }
-    }
-
-    function closeBook() {
-      const lastId = activeBookId;
-      activeBookId = null;
-      spreadView.setAttribute('hidden', '');
-      shelfView.removeAttribute('hidden');
-
-      if (lastId !== null) {
-        const lastSpine = spineButtons.find(
-          (btn) => Number(btn.getAttribute('data-book-id')) === lastId
-        );
-        if (lastSpine) lastSpine.focus();
-      }
-    }
-
-    spineButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = Number(btn.getAttribute('data-book-id'));
-        openBook(id);
-      });
-    });
-
-    if (backBtn) {
-      backBtn.addEventListener('click', closeBook);
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        if (activeBookId === null) return;
-        const currentIdx = BOOKS_DATA.findIndex((b) => b.id === activeBookId);
-        const prevIdx = (currentIdx - 1 + BOOKS_DATA.length) % BOOKS_DATA.length;
-        renderBookSpread(BOOKS_DATA[prevIdx]);
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        if (activeBookId === null) return;
-        const currentIdx = BOOKS_DATA.findIndex((b) => b.id === activeBookId);
-        const nextIdx = (currentIdx + 1) % BOOKS_DATA.length;
-        renderBookSpread(BOOKS_DATA[nextIdx]);
-      });
-    }
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !spreadView.hasAttribute('hidden')) {
-        closeBook();
-      }
-    });
-  }
-
-  /* ========================================================================
-     6. SUBTLE WATER-RIPPLE HOVER & INTERACTION EFFECT
+     5. SUBTLE WATER-RIPPLE HOVER & INTERACTION EFFECT (0.5s delay)
      ======================================================================== */
   function initWaterRipples() {
     const prefersReducedMotion =
@@ -520,6 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReducedMotion) return;
 
     const cooldownMap = new WeakMap();
+    const RIPPLE_DELAY_MS = 500;
 
     function spawnRipple(host, clientX, clientY) {
       const rect = host.getBoundingClientRect();
@@ -558,14 +283,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const last = cooldownMap.get(host) || 0;
       if (now - last < 180) return;
       cooldownMap.set(host, now);
-      spawnRipple(host, event.clientX, event.clientY);
+
+      const cx = event.clientX;
+      const cy = event.clientY;
+      window.setTimeout(() => spawnRipple(host, cx, cy), RIPPLE_DELAY_MS);
     });
 
     document.addEventListener('pointerdown', (event) => {
       const host = event.target && event.target.closest ? event.target.closest('.ripple-host') : null;
       if (!host) return;
       cooldownMap.set(host, performance.now());
-      spawnRipple(host, event.clientX, event.clientY);
+
+      const cx = event.clientX;
+      const cy = event.clientY;
+      window.setTimeout(() => spawnRipple(host, cx, cy), RIPPLE_DELAY_MS);
     });
   }
 
@@ -575,6 +306,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initWelcomeGate();
   initThemeSwitcher();
   initScrollProgressAndSpy();
-  // initBookshelf(); // Disabled for now — uncomment to re-enable opening the 2-page spread when clicking bubbles
   initWaterRipples();
 });

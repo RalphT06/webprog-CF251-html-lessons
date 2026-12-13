@@ -225,7 +225,7 @@
               <a class="nav-link ripple-host" href="#it-experience">IT Experience</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link ripple-host" href="#hobbies-side-quests">Hobbies / Side Quests</a>
+              <a class="nav-link ripple-host" href="#hobbies-side-quests">Hobbies</a>
             </li>
             <li class="nav-item">
               <a class="nav-link ripple-host" href="#goals-dreams">Goals / Dreams</a>
@@ -367,103 +367,35 @@
     </section>
 
     <!-- Section 4: Hobbies / Side Quests (Interactive 8-Book Bookshelf) -->
+    <!-- Section 4: Hobbies (5 Floating Bubbles) -->
     <section id="hobbies-side-quests" class="content-section">
       <div class="section-header">
         <span class="section-index">04</span>
-        <h2 class="section-heading ripple-host">Hobbies / Side Quests</h2>
+        <h2 class="section-heading ripple-host">Hobbies</h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
 
       <div class="section-body section-body--bookshelf">
-        <!-- View A: 5 Interactive Hobby Bubbles -->
         <div id="bookshelfView" class="bookshelf-view">
-          <p class="bookshelf-hint">Click any bubble</p>
-
           <div class="bubbles-stage">
-            <div id="bookshelfGrid" class="bookshelf-grid" role="list" aria-label="Interactive side quests bubbles">
-              <button type="button" class="hobby-bubble tone-1 ripple-host" data-book-id="1" role="listitem">
-                <span class="spine-title">Binge-Watching Movies</span>
-              </button>
-              <button type="button" class="hobby-bubble tone-2 ripple-host" data-book-id="2" role="listitem">
-                <span class="spine-title">Favorite Artists</span>
-              </button>
-              <button type="button" class="hobby-bubble tone-3 ripple-host" data-book-id="3" role="listitem">
+            <div id="bookshelfGrid" class="bookshelf-grid" role="list" aria-label="Hobbies bubbles">
+              <div class="hobby-bubble tone-1 ripple-host" role="listitem">
+                <span class="spine-title">Binge Watching Film Series</span>
+                <span class="bubble-subtext">Twilight, Hunger Games, Harry Potter, Mad Max, Toy Story</span>
+              </div>
+              <div class="hobby-bubble tone-2 ripple-host" role="listitem">
+                <span class="spine-title">Listening to music from my fav artists</span>
+                <span class="bubble-subtext">Olivia Rodrigo, Malcolm Todd, Cocteau Twins, Sombr, Steve Lacy</span>
+              </div>
+              <div class="hobby-bubble tone-3 ripple-host" role="listitem">
                 <span class="spine-title">Casually Eating Food</span>
-              </button>
-              <button type="button" class="hobby-bubble tone-4 ripple-host" data-book-id="4" role="listitem">
-                <span class="spine-title">Side Quest 04</span>
-              </button>
-              <button type="button" class="hobby-bubble tone-5 ripple-host" data-book-id="5" role="listitem">
-                <span class="spine-title">Side Quest 05</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- View B: 2-Page Open Book Spread -->
-        <div id="bookSpreadView" class="book-spread-view" hidden>
-          <div class="spread-toolbar">
-            <button type="button" id="backToShelfBtn" class="btn-back-shelf ripple-host">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5"></path>
-                <path d="m12 19-7-7 7-7"></path>
-              </svg>
-              Back to Bubbles
-            </button>
-
-            <div class="spread-nav-meta">
-              <button type="button" id="prevBookBtn" class="btn-spread-step ripple-host" aria-label="Previous hobby">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m15 18-6-6 6-6"></path>
-                </svg>
-              </button>
-              <span id="spreadCounter" class="spread-counter">01 / 05</span>
-              <button type="button" id="nextBookBtn" class="btn-spread-step ripple-host" aria-label="Next book">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!--
-            CUSTOM PNG BOOK TEMPLATE SLOT:
-            To use your own custom open-book PNG template later:
-            1. Save your PNG into introduction/images/ (e.g. images/book-template.png)
-            2. Set BOOK_TEMPLATE_PNG = "images/book-template.png" in js/main.js
-               (or set src="images/book-template.png" here and add class "has-custom-template" on #bookSpreadStage).
-          -->
-          <div id="bookSpreadStage" class="book-spread-stage">
-            <img id="bookTemplateImg" class="book-template-img" src="" alt="" aria-hidden="true">
-
-            <div class="book-spread-frame">
-              <div class="book-binding" aria-hidden="true"></div>
-
-              <div class="book-pages-grid">
-                <!-- Left Page: Image Placeholder -->
-                <article class="book-page book-page-left">
-                  <div class="polaroid-frame">
-                    <div id="bookImageSlot" class="book-image-placeholder">
-                      <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="6" y="10" width="36" height="28" rx="4"></rect>
-                        <circle cx="17" cy="20" r="3"></circle>
-                        <path d="m10 34 9-9 7 7 5-5 11 11"></path>
-                      </svg>
-                      <span class="placeholder-title">Image Placeholder</span>
-                      <span class="placeholder-sub">Add photo path in js/main.js</span>
-                    </div>
-                    <p id="bookImageCaption" class="polaroid-caption">Photo caption placeholder</p>
-                  </div>
-                </article>
-
-                <!-- Right Page: Text Placeholder -->
-                <article class="book-page book-page-right">
-                  <span id="bookVolTag" class="book-vol-tag">Vol. 01</span>
-                  <h3 id="bookSpreadTitle" class="book-spread-title ripple-host">Side Quest 01</h3>
-                  <div id="bookSpreadBody" class="book-spread-body">
-                    <p>Placeholder text for your first side quest.</p>
-                  </div>
-                </article>
+              </div>
+              <div class="hobby-bubble tone-4 ripple-host" role="listitem">
+                <span class="spine-title">Playing Games</span>
+                <span class="bubble-subtext">Roblox, LOL, Granny, ML, TFT</span>
+              </div>
+              <div class="hobby-bubble tone-5 ripple-host" role="listitem">
+                <span class="spine-title">Art Painting</span>
               </div>
             </div>
           </div>
@@ -480,8 +412,10 @@
       </div>
       <div class="section-body">
         <ul class="goals-list">
-          <li class="goal-item">To live life with comfort and stability.</li>
-          <li class="goal-item">To travel all around the world and try all the foods they have to offer.</li>
+          <li class="goal-item">To live a life that feels fulfilling yet still grounded</li>
+          <li class="goal-item">To explore every corners of the world and experience the food and culture they have to offer</li>
+          <li class="goal-item">To dedicate myself to a finding a career that I love and excel in that fits my morals.</li>
+          <li class="goal-item">To cherish every moment with my loved ones and share a lifetime of memories together.</li>
         </ul>
       </div>
     </section>
@@ -502,7 +436,7 @@
       </div>
     </section>
 
-    <!-- Section 7: Guestbook (saved for future integration — Vue logic in js/vue.js & styles in css/style.css)
+    <!-- Section 7: Guestbook (Vue.js Collapsible Component) -->
     <section id="guestbook" class="content-section">
       <div id="guestbookApp">
         <button
@@ -604,17 +538,52 @@
         </div>
       </div>
     </section>
-    -->
 
   </main>
 
   <!-- =========================================================
-       Minimal Footer
+       Footer & Contact Links
        ========================================================= -->
   <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <p class="footer-copy mb-0">&copy; Ralph Tonogbanua &middot; Aquatic Space</p>
-      <a href="#top" class="footer-top-link ripple-host">Back to top &uarr;</a>
+    <div class="container">
+      <div class="footer-contact">
+        <p class="footer-contact-heading mb-2">You may contact me:</p>
+        <ul class="footer-contact-links">
+          <li>
+            <a
+              href="https://www.facebook.com/ralph.tonogbanua.7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="aquatic-inline-link ripple-host"
+            >Facebook</a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/rphael.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="aquatic-inline-link ripple-host"
+            >Instagram</a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/ralph-tonogbanua-a18ba7377/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="aquatic-inline-link ripple-host"
+            >LinkedIn</a>
+          </li>
+        </ul>
+        <p class="footer-inquiries mb-0">
+          For inquiries contact me at
+          <a href="mailto:ralphdtonogbanua@gmail.com" class="aquatic-inline-link ripple-host">ralphdtonogbanua@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="site-footer-inner">
+        <p class="footer-copy mb-0">&copy; Ralph Tonogbanua &middot; Aquatic Space</p>
+        <a href="#top" class="footer-top-link ripple-host">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
 
