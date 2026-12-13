@@ -2,8 +2,20 @@
    rwd.css — Responsive Web Design Breakpoints
    ========================================================================== */
 
+/* Medium Desktop (992px - 1140px): keep all 7 nav links on a single row */
+@media (max-width: 1140px) and (min-width: 992px) {
+  .aquatic-nav-list .nav-link {
+    font-size: 0.83rem;
+    padding: 0.38rem 0.58rem;
+  }
+}
+
 /* Tablet & Bootstrap lg collapse (<= 991.98px) */
 @media (max-width: 991.98px) {
+  .sections-stack-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .aquatic-navbar {
     padding: 0.55rem 0.9rem;
   }
@@ -41,6 +53,10 @@
 @media (max-width: 767.98px) {
   .aquatic-hero {
     padding: 6.4rem 0 5.4rem;
+  }
+
+  .aquatic-hero--subpage {
+    padding: 5.8rem 0 4.5rem;
   }
 
   .content-section {
@@ -94,6 +110,25 @@
     grid-template-columns: 1fr;
   }
 
+  .resources-table {
+    min-width: 520px;
+    font-size: 0.86rem;
+  }
+
+  .resources-table thead th,
+  .resources-table tbody td {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .ai-log-summary {
+    padding: 0.85rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  .ai-log-body {
+    padding: 0 1rem 1rem;
+  }
+
   .about-section-with-photo .section-header {
     padding-right: 118px;
   }
@@ -139,5 +174,9 @@
   .site-footer-inner {
     justify-content: center;
     text-align: center;
+  }
+
+  .footer-nav-actions {
+    justify-content: center;
   }
 }
