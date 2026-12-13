@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daytime">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resources, image credits, tutorial sources, and Google Gemini AI reference prompts used to build Ralph Tonogbanua's personal profile website.">
+  <title>Resources &mdash; Ralph Tonogbanua</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Local Modular Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/flexbox.css?v=3">
+  <link rel="stylesheet" href="css/css-grid.css?v=3">
+  <link rel="stylesheet" href="css/rwd.css?v=4">
+
+  <!-- Restore saved theme early to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('site-theme');
+        if (savedTheme === 'daytime' || savedTheme === 'cozy' || savedTheme === 'night') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {
+        /* Fallback cleanly to default daytime theme */
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- =========================================================
+       Fixed Aquatic Backdrop: Ocean Waves, Rising Bubbles & Grain
+       ========================================================= -->
+  <div class="aquatic-backdrop" aria-hidden="true">
+    <div class="backdrop-photo-layer"></div>
+    <div class="backdrop-tint-layer"></div>
+
+    <div class="backdrop-waves">
+      <svg class="wave-svg wave-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,192L60,176C120,160,240,128,360,138.7C480,149,600,203,720,213.3C840,224,960,192,1080,165.3C1200,139,1320,117,1380,106.7L1440,96L1440,320L0,320Z"></path>
+      </svg>
+      <svg class="wave-svg wave-mid" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,224L80,208C160,192,320,160,480,170.7C640,181,800,235,960,240C1120,245,1280,203,1360,181.3L1440,160L1440,320L0,320Z"></path>
+      </svg>
+      <svg class="wave-svg wave-front" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,256L90,234.7C180,213,360,171,540,181.3C720,192,900,256,1080,261.3C1260,267,1350,213,1440,192L1440,320L0,320Z"></path>
+      </svg>
+    </div>
+
+    <div class="site-bubbles">
+      <span class="site-bubble sb1"></span>
+      <span class="site-bubble sb2"></span>
+      <span class="site-bubble sb3"></span>
+      <span class="site-bubble sb4"></span>
+      <span class="site-bubble sb5"></span>
+      <span class="site-bubble sb6"></span>
+      <span class="site-bubble sb7"></span>
+      <span class="site-bubble sb8"></span>
+    </div>
+
+    <div class="backdrop-grain"></div>
+  </div>
+
+  <!-- =========================================================
+       Pinned Top Scroll Progress Bar
+       ========================================================= -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- =========================================================
+       Horizontal Navigation Bar + Top-Right 3-Mode Theme Pill
+       ========================================================= -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top aquatic-navbar" aria-label="Main Navigation">
+      <div class="container-fluid nav-inner-flex">
+        <a class="navbar-brand brand-mark ripple-host" href="index.html">RDT</a>
+
+        <div class="nav-right-controls order-lg-3">
+          <div id="themeSwitcher" class="theme-switch" role="radiogroup" aria-label="Theme mode">
+            <span class="theme-switch-thumb" aria-hidden="true"></span>
+
+            <!-- Left: Day (Sun) -->
+            <button
+              type="button"
+              class="theme-switch-btn is-active"
+              data-theme-btn="daytime"
+              role="radio"
+              aria-checked="true"
+              aria-label="Day theme"
+              title="Day"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </button>
+
+            <!-- Middle: Cozy (Sunset with clouds) -->
+            <button
+              type="button"
+              class="theme-switch-btn"
+              data-theme-btn="cozy"
+              role="radio"
+              aria-checked="false"
+              aria-label="Cozy theme"
+              title="Cozy"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v2"></path>
+                <path d="m5.6 5.6 1.4 1.4"></path>
+                <path d="m18.4 5.6-1.4 1.4"></path>
+                <path d="M7.5 13a4.5 4.5 0 0 1 9 0"></path>
+                <path d="M6 19h11a3.5 3.5 0 0 0 .5-6.96A4.5 4.5 0 0 0 8.8 11.4 3.5 3.5 0 0 0 6 19Z" fill="currentColor" fill-opacity="0.18"></path>
+              </svg>
+            </button>
+
+            <!-- Right: Night (Moon) -->
+            <button
+              type="button"
+              class="theme-switch-btn"
+              data-theme-btn="night"
+              role="radio"
+              aria-checked="false"
+              aria-label="Night theme"
+              title="Night"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button
+            class="navbar-toggler aquatic-toggler ripple-host"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavMenu"
+            aria-controls="navbarNavMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2 justify-content-lg-center" id="navbarNavMenu">
+          <ul class="navbar-nav aquatic-nav-list">
+            <li class="nav-item">
+              <a class="nav-link ripple-host" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ripple-host" href="#images-quote">Images &amp; Quote</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ripple-host" href="#effects-features">Effects &amp; Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ripple-host" href="#tools-samples">Tools &amp; Samples</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ripple-host" href="#ai-reference">AI Reference</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       Compact Hero Banner
+       ========================================================= -->
+  <section id="top" class="aquatic-hero aquatic-hero--compact">
+    <div class="hero-ocean-surface" aria-hidden="true"></div>
+    <div class="hero-ocean-tint" aria-hidden="true"></div>
+
+    <div class="container aquatic-hero-inner">
+      <h1 class="hero-title ripple-host">Resources</h1>
+      <p class="hero-tagline">A simple list of the images, tutorials, tools, and AI reference prompts used while building my personal profile website.</p>
+      <a href="index.html" class="hero-scroll-btn ripple-host">&larr; Back to Profile</a>
+    </div>
+
+    <div class="hero-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path d="M0,48 C240,104 480,4 720,48 C960,92 1200,12 1440,56 L1440,110 L0,110 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       Main Content: 4 Simple Resource Sections
+       ========================================================= -->
+  <main class="site-main container sections-stack-grid">
+
+    <!-- Section 1: Images, Inspiration & Quote -->
+    <section id="images-quote" class="content-section">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true"></span>
+        <h2 class="section-heading ripple-host">Images, Inspiration &amp; Quote</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section-body">
+        <ul class="resource-list">
+          <li class="resource-item">
+            <strong>Social Media Logos (Facebook, Instagram, LinkedIn, Gmail):</strong>
+            Used for the contact links in the footer &mdash;
+            <a href="https://www.freepik.com/vectors/social-media-apps-logo" target="_blank" rel="noopener noreferrer" class="resource-link">Freepik: Social Media Apps Logo</a>
+          </li>
+          <li class="resource-item">
+            <strong>Marine Animal Stickers (Dolphin, Turtle, Seahorse, Whale):</strong>
+            Used as floating cutouts in the hero header &mdash;
+            <a href="https://ph.pinterest.com/pin/1141944049342757971/" target="_blank" rel="noopener noreferrer" class="resource-link">Pinterest: Marine Animals</a>
+          </li>
+          <li class="resource-item">
+            <strong>Website Layout Idea:</strong>
+            Inspiration for the ocean scrapbook theme and curved wave header &mdash;
+            <a href="https://ph.pinterest.com/pin/1075797429760845058/" target="_blank" rel="noopener noreferrer" class="resource-link">Pinterest: Website Layout Idea</a>
+          </li>
+          <li class="resource-item">
+            <strong>Bubble Image:</strong>
+            Used for the 5 floating bubbles in the Hobbies section &mdash;
+            <a href="https://ph.pinterest.com/pin/929711916821856777/" target="_blank" rel="noopener noreferrer" class="resource-link">Pinterest: Bubble Graphic</a>
+          </li>
+          <li class="resource-item">
+            <strong>Ocean Photo (Upper Background):</strong>
+            Used as the top hero banner background &mdash;
+            <a href="https://www.pexels.com/photo/blue-body-of-water-5808756/" target="_blank" rel="noopener noreferrer" class="resource-link">Pexels: Blue Body of Water</a>
+          </li>
+          <li class="resource-item">
+            <strong>Sandy Beach Photo (Main Background):</strong>
+            Used as the full-page background &mdash;
+            <a href="https://www.pexels.com/photo/golden-sand-beach-at-sunset-in-ksamil-albania-33079382/" target="_blank" rel="noopener noreferrer" class="resource-link">Pexels: Golden Sand Beach at Sunset in Ksamil, Albania</a>
+          </li>
+          <li class="resource-item">
+            <strong>Movie Quote:</strong>
+            <em>&ldquo;You must always be careful of the sea, Pi. It is as cruel as it is kind.&rdquo;</em> &mdash; Movie quote from <em>Life of Pi</em> (2012).
+          </li>
+          <li class="resource-item">
+            <strong>Personal Photos:</strong>
+            Profile photo and Gallery photos are original personal photos taken/owned by Ralph Tonogbanua.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Effects & Interactive Features -->
+    <section id="effects-features" class="content-section">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true"></span>
+        <h2 class="section-heading ripple-host">Effects &amp; Interactive Features</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section-body">
+        <ul class="resource-list">
+          <li class="resource-item">
+            <strong>Water Ripple Effect (Hover &amp; Click):</strong>
+            Adds a water-like expanding circle when hovering or clicking buttons, links, and headings.
+            <ul class="resource-sublist">
+              <li>
+                Visual inspiration (YouTube):
+                <a href="https://www.youtube.com/watch?v=42hCjIotF58" target="_blank" rel="noopener noreferrer" class="resource-link">Stones in Water Live Wallpaper</a>
+              </li>
+              <li>
+                Tutorial (GeeksforGeeks):
+                <a href="https://www.geeksforgeeks.org/html/how-to-create-a-ripple-effect-on-click-the-button/" target="_blank" rel="noopener noreferrer" class="resource-link">How to Create a Ripple Effect on Click the Button</a>
+              </li>
+              <li>
+                Tutorial (YouTube):
+                <a href="https://www.youtube.com/watch?v=1Dcfau60akA" target="_blank" rel="noopener noreferrer" class="resource-link">Create Button Ripple Effect Using HTML, CSS &amp; JavaScript</a>
+              </li>
+            </ul>
+          </li>
+          <li class="resource-item">
+            <strong>Floating Bubbles Moving Upwards:</strong>
+            Background bubbles that float smoothly from the bottom to the top of the screen using CSS <code>@keyframes</code>.
+            <ul class="resource-sublist">
+              <li>
+                Tutorial (YouTube):
+                <a href="https://www.youtube.com/watch?v=YvKOyD9QlcQ" target="_blank" rel="noopener noreferrer" class="resource-link">Bubble Animation Using HTML and CSS Only</a>
+              </li>
+              <li>
+                Tutorial (GeeksforGeeks):
+                <a href="https://www.geeksforgeeks.org/css/how-to-create-a-bouncing-bubble-effect-using-css/" target="_blank" rel="noopener noreferrer" class="resource-link">How to Create a Bubble Effect Using CSS</a>
+              </li>
+            </ul>
+          </li>
+          <li class="resource-item">
+            <strong>Theme Switch (Day, Cozy, Night):</strong>
+            Top-right pill toggle that smoothly switches site colors using CSS variables (<code>data-theme</code>) and saves the choice in <code>localStorage</code>.
+            <ul class="resource-sublist">
+              <li>
+                Tutorial (YouTube):
+                <a href="https://www.youtube.com/watch?v=wodWDIdV9BY" target="_blank" rel="noopener noreferrer" class="resource-link">How to Make a Website Light/Dark Toggle with CSS &amp; JS</a>
+              </li>
+              <li>
+                Reference (MDN Web Docs):
+                <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener noreferrer" class="resource-link">Using CSS Custom Properties (Variables)</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3: Frameworks, Fonts & Code Samples -->
+    <section id="tools-samples" class="content-section">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true"></span>
+        <h2 class="section-heading ripple-host">Frameworks, Fonts &amp; Code Samples</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section-body">
+        <ul class="resource-list">
+          <li class="resource-item">
+            <strong>Bootstrap 5.3.3:</strong>
+            Used for the responsive navigation bar and spacing utilities &mdash;
+            <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer" class="resource-link">getbootstrap.com</a>
+          </li>
+          <li class="resource-item">
+            <strong>Vue.js 3:</strong>
+            Used for the Profile Photo card, Picture Gallery, and Guestbook components &mdash;
+            <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer" class="resource-link">vuejs.org</a>
+          </li>
+          <li class="resource-item">
+            <strong>W3Schools Vue Picture Gallery Sample:</strong>
+            Sample pattern adapted for the Picture Gallery (<code>v-for</code>) &mdash;
+            <a href="https://www.w3schools.com/vue/tryit.php?filename=tryvue_v-for_foodImgs2" target="_blank" rel="noopener noreferrer" class="resource-link">W3Schools Tryit: Vue v-for Images</a>
+          </li>
+          <li class="resource-item">
+            <strong>W3Schools Vue Form Sample:</strong>
+            Sample pattern adapted for the Guestbook form &mdash;
+            <a href="https://www.w3schools.com/vue/tryit.php?filename=tryvue_forms_shoppingList3" target="_blank" rel="noopener noreferrer" class="resource-link">W3Schools Tryit: Vue Forms</a>
+          </li>
+          <li class="resource-item">
+            <strong>Google Fonts:</strong>
+            Fonts used for headings and text (<em>DynaPuff</em>, <em>Fraunces</em>, and <em>Plus Jakarta Sans</em>) &mdash;
+            <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer" class="resource-link">fonts.google.com</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: AI Reference & Prompts Used (Google Gemini) -->
+    <section id="ai-reference" class="content-section">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true"></span>
+        <h2 class="section-heading ripple-host">AI Reference &amp; Prompts Used (Google Gemini)</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section-body">
+        <p class="resource-intro">
+          I used <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="resource-link">Google Gemini</a> as a coding guide and reference to learn how specific HTML, CSS, JavaScript, and Vue.js techniques work. I reviewed the sample snippets and explanations it gave me and adapted them to fit my own ocean theme, layout, personal photos, and content.
+        </p>
+
+        <ul class="resource-list">
+          <li class="resource-item">
+            <strong>1. 3-Mode Theme Switch &amp; Scroll Bar:</strong>
+            <span class="prompt-quote">&ldquo;How do I make a 3-mode theme switch (Day, Cozy, Night) with CSS variables and localStorage, plus a scroll progress bar at the top?&rdquo;</span>
+            Used as reference for setting up <code>[data-theme]</code> color variables, smooth transitions, and saving the chosen theme.
+          </li>
+          <li class="resource-item">
+            <strong>2. Floating Bubbles &amp; Water Ripple Effect:</strong>
+            <span class="prompt-quote">&ldquo;How can I animate bubbles floating upwards in the background with CSS keyframes and add a gentle water ripple effect on hover?&rdquo;</span>
+            Used as reference for structuring the rising bubble keyframes and JavaScript pointer ripple animation.
+          </li>
+          <li class="resource-item">
+            <strong>3. Optional Welcome Greeting Popup:</strong>
+            <span class="prompt-quote">&ldquo;How do I make a simple welcome popup in HTML and JavaScript that optionally asks for the visitor's name before showing the page?&rdquo;</span>
+            Used as reference for building the optional check-in card and greeting message.
+          </li>
+          <li class="resource-item">
+            <strong>4. Vue.js Picture Gallery &amp; Collapsible Guestbook:</strong>
+            <span class="prompt-quote">&ldquo;How do I turn the W3Schools Vue.js gallery and form examples into reusable Vue 3 components, and make the Guestbook collapse and expand?&rdquo;</span>
+            Used as reference for organizing the Vue 3 components in <code>js/vue.js</code> and adding the accordion toggle.
+          </li>
+          <li class="resource-item">
+            <strong>5. Profile Card Placement &amp; Mobile Styling:</strong>
+            <span class="prompt-quote">&ldquo;How do I place my profile photo neatly in the upper-right of the About Me section and keep text readable across Day, Cozy, Night modes and mobile screens?&rdquo;</span>
+            Used as reference for positioning <code>.hero-profile-card</code> and refining contrast and spacing.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       Footer & Contact Links
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-contact">
+        <p class="footer-contact-heading mb-2">You may contact me:</p>
+        <ul class="footer-contact-links">
+          <li>
+            <a
+              href="https://www.facebook.com/ralph.tonogbanua.7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="aquatic-inline-link contact-social-link ripple-host"
+            >
+              <img src="images/icon-facebook.png" alt="" class="contact-social-icon">
+              <span>Facebook</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/rphael.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="aquatic-inline-link contact-social-link ripple-host"
+            >
+              <img src="images/icon-instagram.png" alt="" class="contact-social-icon">
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/ralph-tonogbanua-a18ba7377/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="aquatic-inline-link contact-social-link ripple-host"
+            >
+              <img src="images/icon-linkedin.png" alt="" class="contact-social-icon">
+              <span>LinkedIn</span>
+            </a>
+          </li>
+        </ul>
+        <p class="footer-inquiries mb-0">
+          <span>For inquiries contact me at</span>
+          <a href="mailto:ralphdtonogbanua@gmail.com" class="aquatic-inline-link contact-social-link ripple-host">
+            <span class="gmail-icon-badge">
+              <img src="images/icon-gmail.png" alt="" class="contact-social-icon contact-gmail-icon">
+            </span>
+            <span>ralphdtonogbanua@gmail.com</span>
+          </a>
+        </p>
+      </div>
+
+      <div class="site-footer-inner">
+        <p class="footer-copy mb-0">&copy; Ralph Tonogbanua &middot; Aquatic Space</p>
+        <div class="footer-actions">
+          <a href="index.html" class="footer-top-link ripple-host">&larr; Back to Profile</a>
+          <a href="#top" class="footer-top-link ripple-host">Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Custom Interaction Script -->
+  <script src="js/main.js?v=3"></script>
+</body>
+</html>

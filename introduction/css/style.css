@@ -1976,6 +1976,82 @@ body.gate-locked {
   }
 }
 
+/* ==========================================================================
+   Resources Page & Footer Action Links
+   ========================================================================== */
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.aquatic-hero--compact {
+  padding: 6.5rem 0 4.8rem;
+}
+
+.resource-intro {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.resource-item {
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-border);
+  color: var(--text-color);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.resource-item strong {
+  color: var(--text-color);
+}
+
+.resource-sublist {
+  margin: 0.45rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.resource-link {
+  color: var(--accent-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+  transition: color var(--theme-transition);
+}
+
+.resource-link:hover {
+  color: var(--text-color);
+}
+
+.prompt-quote {
+  display: block;
+  margin: 0.4rem 0;
+  padding: 0.55rem 0.85rem;
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-bg);
+  font-style: italic;
+  color: var(--text-color);
+}
+
 /* Respect Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
   html {
