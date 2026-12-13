@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     5. SUBTLE WATER-RIPPLE HOVER & INTERACTION EFFECT (0.5s delay)
+     5. SUBTLE WATER-RIPPLE HOVER & INTERACTION EFFECT
      ======================================================================== */
   function initWaterRipples() {
     const prefersReducedMotion =
@@ -244,7 +244,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReducedMotion) return;
 
     const cooldownMap = new WeakMap();
-    const RIPPLE_DELAY_MS = 500;
 
     function spawnRipple(host, clientX, clientY) {
       const rect = host.getBoundingClientRect();
@@ -283,20 +282,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const last = cooldownMap.get(host) || 0;
       if (now - last < 180) return;
       cooldownMap.set(host, now);
-
-      const cx = event.clientX;
-      const cy = event.clientY;
-      window.setTimeout(() => spawnRipple(host, cx, cy), RIPPLE_DELAY_MS);
+      spawnRipple(host, event.clientX, event.clientY);
     });
 
     document.addEventListener('pointerdown', (event) => {
       const host = event.target && event.target.closest ? event.target.closest('.ripple-host') : null;
       if (!host) return;
       cooldownMap.set(host, performance.now());
-
-      const cx = event.clientX;
-      const cy = event.clientY;
-      window.setTimeout(() => spawnRipple(host, cx, cy), RIPPLE_DELAY_MS);
+      spawnRipple(host, event.clientX, event.clientY);
     });
   }
 
