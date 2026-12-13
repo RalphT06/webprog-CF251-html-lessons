@@ -1460,19 +1460,19 @@ body.gate-locked {
 }
 
 .about-section-with-photo .section-header {
-  padding-right: 174px;
+  padding-right: 244px;
 }
 
 .hero-profile-card {
   position: absolute;
-  top: -98px;
+  top: -156px;
   right: 2.25rem;
-  width: 150px;
-  height: 150px;
+  width: 220px;
+  height: 220px;
   padding: 7px;
   border-radius: 20px;
   background-color: #FFFFFF;
-  border: 2px solid #000000;
+  border: 1px solid #D3D3D3;
   box-shadow: var(--shadow-soft);
   z-index: 6;
   transition:
