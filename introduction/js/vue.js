@@ -6,6 +6,36 @@
   if (typeof Vue === 'undefined') return;
 
   /* ------------------------------------------------------------------------
+     0. About Me Upper-Right Profile Photo Vue Component
+     ------------------------------------------------------------------------ */
+  const aboutProfileMount = document.getElementById('aboutProfileApp');
+  if (aboutProfileMount) {
+    const aboutProfileApp = Vue.createApp({
+      data() {
+        return {
+          profileSrc: 'images/profile-pic.jpg',
+          profileAlt: 'Ralph Tonogbanua'
+        };
+      }
+    });
+
+    aboutProfileApp.component('profile-photo-card', {
+      props: ['src', 'alt'],
+      template: `
+        <figure class="hero-profile-card mb-0">
+          <img
+            v-bind:src="src"
+            v-bind:alt="alt"
+            class="hero-profile-img"
+          >
+        </figure>
+      `
+    });
+
+    aboutProfileApp.mount('#aboutProfileApp');
+  }
+
+  /* ------------------------------------------------------------------------
      1. Picture Gallery Vue App & Component (based on W3Schools v-for pattern)
      Add more photo objects to galleryPhotos below whenever you attach photos.
      ------------------------------------------------------------------------ */

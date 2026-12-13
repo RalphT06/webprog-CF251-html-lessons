@@ -95,13 +95,17 @@
   }
 
   .about-section-with-photo .section-header {
-    padding-right: 0;
+    padding-right: 118px;
   }
 
   .hero-profile-card {
-    position: static;
-    width: 148px;
-    margin: 0 auto 1.25rem;
+    position: absolute;
+    top: -66px;
+    right: 1rem;
+    width: 104px;
+    padding: 5px;
+    border-radius: 16px;
+    margin: 0;
   }
 }
 
